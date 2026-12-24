@@ -1,0 +1,21 @@
+Plotzy property listing pagination update
+
+File replaced:
+  app/properties/page.tsx
+
+What changed:
+- Fetches 24 active listings per page from Supabase using range().
+- Uses exact count to calculate total pages.
+- Adds Previous, numbered page links, and Next.
+- Keeps active search filters when moving between pages.
+- Resets to page 1 when a new search is submitted.
+- Handles an outdated page number by showing the last available page.
+- Shows the total matching count and visible item range.
+
+Installation:
+1. Back up your existing app/properties/page.tsx.
+2. Copy the replacement file from this update into the same path in your project.
+3. Restart with: npm run dev
+4. Test /properties and try a search that returns more than 24 results.
+
+No database migration is required. Pagination uses the existing properties table and Supabase query API.
