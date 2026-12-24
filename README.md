@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Plotzy – Real Estate Marketplace
 
 Plotzy is a Next.js 15 + TypeScript + Tailwind CSS + Supabase real-estate marketplace. This project archive contains the implemented foundation and Phase 2/3 workflows listed below. It does not include every future roadmap item (for example, live maps, interactive plot-layout drawing, Razorpay payments, paid subscriptions, or legal-document verification).
@@ -105,3 +106,7 @@ Sign out and sign back in, then open `/admin/properties`.
 ## Not included in this archive
 
 The README and source files in the supplied SmartProperty ZIP describe a Phase 1–3 product. Features from the earlier roadmap that are not implemented in this ZIP remain future work: live Google Maps/Mapbox integration, interactive plot-layout editor, Razorpay checkout/subscriptions, featured listing billing, document vault/verification workflow, and dedicated analytics/reporting.
+=======
+# Plotzy
+Plotzy
+>>>>>>> 8cb7346083b6843dd3e49272e84726ec640f64b4
