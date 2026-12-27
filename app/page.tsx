@@ -3,7 +3,7 @@ import { ArrowRight, Building2, CheckCircle2, Home as HomeIcon, MapPin, ShieldCh
 import { PropertySearch } from "@/components/property-search";
 import { createClient } from "@/lib/supabase/server";
 import type { Property } from "@/lib/types";
-import { PropertyCard } from "@/components/property-card";
+import { HomePropertyCard } from "@/components/home-property-card";
 
 async function getFeatured(): Promise<Property[]> {
   try {
@@ -94,7 +94,14 @@ export default async function Home() {
           <Link href="/properties" className="text-sm font-bold text-emerald-700">View all <ArrowRight size={15} className="inline" /></Link>
         </div>
         {featured.length ? (
-          <div className="grid gap-5 md:grid-cols-3">{featured.map((property) => <PropertyCard key={property.id} property={property} />)}</div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {featured.map((property) => (
+    <HomePropertyCard
+      key={property.id}
+      property={property}
+    />
+  ))}
+</div>
         ) : (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-9 text-center">
             <TrendingUp className="mx-auto text-emerald-700" size={30} />
