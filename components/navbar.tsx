@@ -7,9 +7,11 @@ import { Building2, Menu, PlusCircle, UserCircle, LogOut, X } from "lucide-react
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 
+
 const links = [
   { label: "Buy", href: "/properties?listing_type=sale" },
   { label: "Rent", href: "/properties?listing_type=rent" },
+  { label: "Sell", href: "/sell" },
   { label: "Commercial", href: "/properties?category=commercial" },
   { label: "Plots & Land", href: "/properties?category=agricultural" },
   { label: "Compare", href: "/compare" },
@@ -108,7 +110,7 @@ export function Navbar() {
           <span className="rounded-xl bg-emerald-700 p-2 text-white">
             <Building2 size={21} />
           </span>
-          Plotzy<span className="text-emerald-700"></span>
+          Estorix
         </Link>
 
         <nav className="hidden items-center gap-5 text-sm font-semibold text-slate-600 lg:flex">
@@ -206,13 +208,15 @@ export function Navbar() {
           <nav className="container grid gap-1 py-3">
             {links.map((link) => (
               <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800"
-              >
-                {link.label}
-              </Link>
+  href="/"
+  className="flex shrink-0 items-center gap-2 text-xl font-extrabold tracking-tight text-[#102b50]"
+  onClick={() => setMenuOpen(false)}
+>
+  <span className="rounded-xl bg-blue-700 p-2 text-white">
+    <Building2 size={21} />
+  </span>
+  Estorix
+</Link>
             ))}
 
             {user ? (

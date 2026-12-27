@@ -3,8 +3,11 @@ import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Analytics } from '@vercel/analytics/next';
-export const metadata: Metadata = { title: "Plotzy | Find your place", description: "Buy, rent and list homes, plots and commercial properties across Andhra Pradesh and Telangana." };
-export default function RootLayout({
+export const metadata: Metadata = {
+  title: "Estorix - Find Your Perfect Property",
+  description:
+    "Buy, sell and rent residential, commercial and agricultural properties across Andhra Pradesh and Telangana.",
+};export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
