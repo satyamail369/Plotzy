@@ -1,112 +1,66 @@
-<<<<<<< HEAD
-# Plotzy – Real Estate Marketplace
+# Plotzy property form + two-way enquiry messaging update
 
-Plotzy is a Next.js 15 + TypeScript + Tailwind CSS + Supabase real-estate marketplace. This project archive contains the implemented foundation and Phase 2/3 workflows listed below. It does not include every future roadmap item (for example, live maps, interactive plot-layout drawing, Razorpay payments, paid subscriptions, or legal-document verification).
+This update is based on the Plotzy `components/property-form.tsx` and dashboard file retrieved from the project Library.
 
-## Implemented features in this project
+## Files in this package
 
-### Public marketplace
-- Plotzy-branded responsive homepage and navigation.
-- Recently approved property listings from Supabase.
-- Search and filters by city, locality, listing type (buy/rent), category, property type, price range, area range and bedrooms.
-- Property detail pages with photo gallery, location, amenities and property specifications.
-- Popular city discovery links.
-- Property comparison for up to four active listings.
-- Property cost, home-loan EMI, rental-yield and appreciation calculators.
+- `components/property-form.tsx` — hides bedrooms, bathrooms, balconies and furnishing for Plot/Land and other non-residential categories. Adds a furnishing dropdown for residential listings.
+- `app/dashboard/page.tsx` — adds the conversation panel to both seller-received and buyer-sent enquiry cards.
+- `components/enquiry-chat.tsx` — loads and sends messages for an enquiry; refreshes every five seconds.
+- `app/api/enquiry-messages/route.ts` — verifies the logged-in user is the buyer or seller, saves the message, and sends an email notification with Resend.
+- `supabase/plotzy-messaging-and-property-fields.sql` — adds the two residential fields and secure message table/RLS policies.
 
-### Authentication and owner tools
-- Supabase email/password registration and login.
-- Protected account, seller and buyer pages.
-- Submit a property with validation and up to eight photos (5 MB each).
-- Edit or delete draft, pending and rejected listings.
-- Owner's My Properties page with status and rejection reason.
-- Saved properties / favourites.
+## 1. Copy files into your project
 
-### Buyer and seller engagement
-- Buyer enquiries to listing owners.
-- Seller response to enquiries.
-- Buyer site-visit requests.
-- Seller accept/reject/propose visit response workflow.
-- Buyer/seller dashboard showing listings, saved properties, enquiries and visits.
+Copy the folders `components`, `app`, and `supabase` into the root of your Plotzy Next.js project. Merge folders rather than replacing your entire `app` or `components` directory. Back up your existing dashboard and property form first.
 
-### Administration
-- Admin-only pending-property approval queue.
-- Approve and publish or reject listings with a reason.
-- Property review status is separate from legal title verification.
+## 2. Run the SQL migration
 
-## Requirements
-- Node.js 20.9+
-- npm
-- A Supabase project
+In Supabase Dashboard → SQL Editor, run `supabase/plotzy-messaging-and-property-fields.sql`.
 
-## Run locally
+The migration assumes your existing enquiry table is `public.property_enquiries` and has `id`, `buyer_id`, `seller_id`, and a `properties` relationship as used by the existing dashboard.
 
-1. Create a Supabase project at https://supabase.com.
-2. In Supabase SQL Editor, run these scripts in order:
-   - `supabase/schema.sql`
-   - `supabase/phase2-migration.sql`
-   - `supabase/phase3-migration.sql`
-   - `supabase/grant-profiles-select.sql` only if required by your profile-read policies.
-3. Copy `.env.example` to `.env.local` and enter your Supabase project URL and publishable/anon key:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-4. Install packages and start the app:
+The authenticated users' existing SELECT policies on `property_enquiries` must allow each buyer and seller to read their own enquiry row. The message RLS policies check participation through that table.
+
+## 3. Environment variables
+
+Keep these server-side values in `.env.local` and in Vercel Project → Settings → Environment Variables:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
+RESEND_API_KEY=re_YOUR_RESEND_API_KEY
+EMAIL_FROM=Plotzy <notifications@your-verified-domain.com>
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+For production, set `NEXT_PUBLIC_SITE_URL` to your deployed Plotzy URL. Verify the sender domain in Resend. Never expose `SUPABASE_SERVICE_ROLE_KEY` with a `NEXT_PUBLIC_` prefix or import it into a client component.
+
+The API saves the message even when email delivery is unavailable. The chat shows a warning if the notification was not sent.
+
+## 4. Check project dependencies
+
+The project already uses `@supabase/ssr` and `@supabase/supabase-js`. If missing:
 
 ```bash
-npm install
+npm install @supabase/ssr @supabase/supabase-js
+```
+
+No Resend SDK is required; the API calls Resend over HTTPS.
+
+## 5. Test locally
+
+```bash
 npm run dev
 ```
 
-5. Open http://localhost:3000.
+Use two separate accounts: send an enquiry as the buyer, sign in as the seller and reply, then sign in as the buyer and reply again. Both accounts should see the same conversation. Check the `enquiry_messages` table in Supabase and delivery logs in Resend.
 
-## Important Supabase setup
+## Notes
 
-- Enable Email/Password authentication.
-- For local development, set the Supabase Auth Site URL to `http://localhost:3000`.
-- Add your production Vercel URL to the Supabase Auth redirect URLs.
-- Public browser code uses only the Supabase publishable/anon key. Never put a service-role or secret key in a `NEXT_PUBLIC_*` variable.
-- Configure Row Level Security (RLS) and Storage policies using the SQL migrations before testing workflows.
-- To make your own account an administrator, register first, then run the following SQL with your registered email:
-
-```sql
-update public.profiles
-set role = 'admin'
-where id = (select id from auth.users where email = 'YOUR_EMAIL@example.com');
-```
-
-Sign out and sign back in, then open `/admin/properties`.
-
-## Main routes
-
-| Route | Purpose |
-|---|---|
-| `/` | Plotzy homepage |
-| `/properties` | Search and browse active listings |
-| `/properties/[id]` | Property details, save, enquiry and site visit |
-| `/properties/[id]/edit` | Edit an eligible owner listing |
-| `/login`, `/register` | Supabase authentication |
-| `/account` | Account overview |
-| `/sell` | Submit a property |
-| `/my-properties` | Owner listing management |
-| `/saved` | Saved properties |
-| `/compare` | Compare up to four properties |
-| `/dashboard` | Buyer/seller activity |
-| `/admin/properties` | Admin approval queue |
-| `/calculators` | Property calculators |
-| `/logged-out` | Logout confirmation |
-
-## Deploy to Vercel
-
-1. Push the project to GitHub.
-2. Import the correct repository into Vercel.
-3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` under Project Settings → Environment Variables.
-4. Deploy and add the deployed Vercel URL to Supabase Auth → URL Configuration.
-5. Redeploy after changing environment variables.
-
-## Not included in this archive
-
-The README and source files in the supplied SmartProperty ZIP describe a Phase 1–3 product. Features from the earlier roadmap that are not implemented in this ZIP remain future work: live Google Maps/Mapbox integration, interactive plot-layout editor, Razorpay checkout/subscriptions, featured listing billing, document vault/verification workflow, and dedicated analytics/reporting.
-=======
-# Plotzy
-Plotzy
->>>>>>> 8cb7346083b6843dd3e49272e84726ec640f64b4
+- The form treats `category = agricultural` or property type `Residential Plot` / `Agricultural Land` as land, so room/furnishing fields are hidden and saved as NULL.
+- Residential properties show Bedrooms, Bathrooms, Balconies, and Furnishing Status (Fully Furnished, Semi-Furnished, Unfurnished).
+- Commercial listings do not show residential room/furnishing fields.
+- Existing `seller_response` values remain visible for older enquiries; new ongoing communication is stored in `enquiry_messages`.
+- The email link opens the relevant enquiry card in the dashboard. Email replies are not imported as chat messages; users reply after signing in to Plotzy.

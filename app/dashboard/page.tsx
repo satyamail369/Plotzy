@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { SellerResponse } from "@/components/seller-response";
 import { VisitBuyerActions } from "@/components/visit-buyer-actions";
+import { EnquiryChat } from "@/components/enquiry-chat";
 
 const money = (n: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -105,9 +106,6 @@ export default async function Dashboard() {
       .select("id,full_name,phone")
       .in("id", buyerIds);
 
-//console.log("Buyer profiles:", profileData);
-//console.log("Profile error:", profileError);
-
     if (profileError) {
       console.error("Could not load buyer contact details:", profileError.message);
     } else {
@@ -204,7 +202,7 @@ export default async function Dashboard() {
           {received.map((item: any) => {
             const buyer = contactDetails(item.buyer_id);
             return (
-              <div key={item.id} className="card p-4">
+              <div key={item.id} id={`enquiry-${item.id}`} className="card p-4">
                 <p className="font-bold">{item.properties?.title}</p>
                 <div className="mt-2 space-y-1 text-sm text-slate-600">
                   <p>
@@ -234,11 +232,7 @@ export default async function Dashboard() {
                     Your response: {item.seller_response}
                   </p>
                 )}
-                <SellerResponse
-                  id={item.id}
-                  kind="enquiry"
-                  status={item.status}
-                />
+                <EnquiryChat enquiryId={item.id} currentUserId={user.id} />
               </div>
             );
           })}
@@ -252,7 +246,7 @@ export default async function Dashboard() {
         <h2 className="text-xl font-bold">My enquiries</h2>
         <div className="mt-3 space-y-2">
           {sent.map((item: any) => (
-            <div key={item.id} className="card p-4">
+            <div key={item.id} id={`enquiry-${item.id}`} className="card p-4">
               <p className="font-bold">{item.properties?.title}</p>
               <p className="mt-1 text-sm">{item.message}</p>
               <span className="mt-2 inline-block text-xs font-bold uppercase text-emerald-700">
@@ -263,6 +257,7 @@ export default async function Dashboard() {
                   Seller response: {item.seller_response}
                 </p>
               )}
+              <EnquiryChat enquiryId={item.id} currentUserId={user.id} />
             </div>
           ))}
           {!sent.length && (
