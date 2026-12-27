@@ -1,67 +1,42 @@
-
 @import "tailwindcss";
 
 :root {
   --navy: #102b50;
-  --green: #1759b5;
+  --blue: #1759b5;
   --muted: #64748b;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: #f7f9fc;
+  background: #fff;
   color: #17283b;
   font-family: Arial, Helvetica, sans-serif;
 }
-
-a {
-  transition: color .18s ease;
-}
-
+a { transition: color .18s ease; }
 .container {
   width: min(1180px, calc(100% - 40px));
   margin-inline: auto;
 }
-
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   border-radius: 10px;
   padding: 11px 17px;
   font-weight: 700;
-  transition: background .2s ease, border-color .2s ease,
-    transform .2s ease;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
 }
-
-.btn-primary {
-  background: #1759b5;
-  color: white;
-}
-
-.btn-primary:hover {
-  background: #12478f;
-}
-
+.btn-primary { background: var(--blue); color: white; }
+.btn-primary:hover { background: #12478f; }
 .btn-outline {
   border: 1px solid #d5dee8;
   color: var(--navy);
   background: white;
 }
-
-.btn-outline:hover {
-  border-color: #9bbbe7;
-  background: #f4f8ff;
-}
-
+.btn-outline:hover { border-color: #9bbbe7; background: #f4f8ff; }
 .field {
   width: 100%;
   border: 1px solid #d9e1ea;
@@ -71,19 +46,127 @@ a {
   color: #17283b;
   outline: none;
 }
-
 .field:focus {
-  border-color: #1759b5;
+  border-color: var(--blue);
   box-shadow: 0 0 0 3px #1759b520;
 }
-
 .card {
   background: white;
   border: 1px solid #e7edf3;
   border-radius: 16px;
   box-shadow: 0 6px 24px #10243a08;
 }
+.muted { color: var(--muted); }
 
-.muted {
-  color: var(--muted);
+.estorix-hero {
+  background:
+    radial-gradient(circle at 78% 10%, rgba(147, 197, 253, .55), transparent 35%),
+    linear-gradient(115deg, #f1f7ff 0%, #e8f2ff 55%, #d8eaff 100%);
+}
+.estorix-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 10px;
+  background: #1759b5;
+  padding: 13px 20px;
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  transition: background .2s ease, transform .2s ease;
+}
+.estorix-primary-btn:hover { background: #12478f; transform: translateY(-1px); }
+.estorix-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #b8cce8;
+  border-radius: 10px;
+  background: white;
+  padding: 13px 20px;
+  color: #123967;
+  font-size: 14px;
+  font-weight: 800;
+}
+.estorix-secondary-btn:hover { background: #f5f9ff; }
+.estorix-eyebrow {
+  color: #1759b5;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.estorix-section-title {
+  margin-top: 9px;
+  color: #102b50;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 850;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+.estorix-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #1759b5;
+  font-size: 13px;
+  font-weight: 800;
+}
+.estorix-text-link:hover { color: #0b3470; }
+.estorix-category-card {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: start;
+  gap: 18px;
+  min-height: 190px;
+  border: 1px solid #e0e9f5;
+  border-radius: 18px;
+  background: white;
+  padding: 25px;
+  box-shadow: 0 5px 18px rgba(16, 43, 80, .045);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.estorix-category-card:hover {
+  transform: translateY(-4px);
+  border-color: #a9c8f2;
+  box-shadow: 0 14px 30px rgba(16, 43, 80, .09);
+}
+.estorix-category-icon {
+  display: flex;
+  width: 58px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  color: #1759b5;
+}
+.estorix-trust-item {
+  border-left: 1px solid rgba(191, 219, 254, .25);
+  padding-left: 22px;
+  color: #bfdbfe;
+}
+.estorix-trust-item:first-child { border-left: 0; padding-left: 0; }
+.estorix-trust-item h3 {
+  margin-top: 13px;
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+}
+.estorix-trust-item p {
+  margin-top: 7px;
+  max-width: 270px;
+  color: rgba(219, 234, 254, .78);
+  font-size: 13px;
+  line-height: 1.6;
+}
+@media (max-width: 639px) {
+  .estorix-category-card { grid-template-columns: 52px 1fr; padding: 19px; }
+  .estorix-category-icon { width: 48px; height: 48px; }
+  .estorix-trust-item,
+  .estorix-trust-item:first-child {
+    border-left: 0;
+    border-top: 1px solid rgba(191, 219, 254, .25);
+    padding: 20px 0 0;
+  }
 }

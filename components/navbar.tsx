@@ -3,10 +3,16 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Building2, Menu, PlusCircle, UserCircle, LogOut, X } from "lucide-react";
+import {
+  Building2,
+  Menu,
+  PlusCircle,
+  UserCircle,
+  LogOut,
+  X,
+} from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
-
 
 const links = [
   { label: "Buy", href: "/properties?listing_type=sale" },
@@ -42,15 +48,12 @@ export function Navbar() {
         .eq("id", currentUser.id)
         .maybeSingle();
 
-      if (mounted) {
-        setRole(error ? null : (profile?.role ?? null));
-      }
+      if (mounted) setRole(error ? null : (profile?.role ?? null));
     };
 
     const loadUser = async () => {
       const { data, error } = await supabase.auth.getUser();
       if (!mounted) return;
-
       const currentUser = error ? null : data.user;
       setUser(currentUser);
       await loadRole(currentUser);
@@ -62,13 +65,10 @@ export function Navbar() {
     const { data: authListener } = supabase.auth.onAuthStateChange(
       (_event, session) => {
         if (!mounted) return;
-
         const currentUser = session?.user ?? null;
         setUser(currentUser);
         setRole(null);
         setCheckingSession(false);
-
-        // Run the profile query after the auth callback has returned.
         Promise.resolve().then(() => loadRole(currentUser));
         router.refresh();
       }
@@ -100,26 +100,28 @@ export function Navbar() {
     "My Account";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-blue-100 bg-white/95 backdrop-blur">
       <div className="container flex h-[72px] items-center justify-between gap-4">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 text-xl font-extrabold tracking-tight text-[#10243a]"
+          className="flex shrink-0 items-center gap-2 text-xl font-extrabold tracking-tight text-[#102b50]"
           onClick={() => setMenuOpen(false)}
+          aria-label="Estorix home"
         >
-          <span className="rounded-xl bg-emerald-700 p-2 text-white">
-            <Building2 size={21} />
+          <span className="rounded-xl bg-blue-700 p-2 text-white">
+            <Building2 size={22} />
           </span>
-          Estorix
+          <span>
+            Estorix
+            <span className="block text-[9px] font-semibold tracking-wide text-slate-500">
+              FIND YOUR PERFECT PROPERTY
+            </span>
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-5 text-sm font-semibold text-slate-600 lg:flex">
+        <nav className="hidden items-center gap-4 text-[13px] font-bold text-slate-700 xl:flex">
           {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="transition hover:text-emerald-700"
-            >
+            <Link key={link.href} href={link.href} className="hover:text-blue-700">
               {link.label}
             </Link>
           ))}
@@ -129,7 +131,7 @@ export function Navbar() {
           {!checkingSession && !user && (
             <Link
               href="/login"
-              className="hidden rounded-lg px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 sm:inline-flex"
+              className="hidden rounded-lg px-3 py-2 text-sm font-bold text-slate-700 hover:bg-blue-50 sm:inline-flex"
             >
               Login
             </Link>
@@ -159,22 +161,20 @@ export function Navbar() {
                       key={href}
                       href={href}
                       onClick={() => setAccountOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                      className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-blue-50"
                     >
                       {label}
                     </Link>
                   ))}
-
                   {role === "admin" && (
                     <Link
                       href="/admin/properties"
                       onClick={() => setAccountOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                      className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-blue-50"
                     >
                       Admin approvals
                     </Link>
                   )}
-
                   <button
                     type="button"
                     onClick={handleLogout}
@@ -187,8 +187,9 @@ export function Navbar() {
             </div>
           )}
 
-          <Link href="/sell" className="btn btn-primary hidden sm:inline-flex">
-            <PlusCircle size={17} className="mr-2" />Post Property
+          <Link href="/sell" className="hidden items-center rounded-lg bg-blue-700 px-4 py-3 text-sm font-bold text-white hover:bg-blue-800 sm:inline-flex">
+            <PlusCircle size={17} className="mr-2" />
+            Post Property
           </Link>
 
           <button
@@ -196,7 +197,7 @@ export function Navbar() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
-            className="rounded-lg border border-slate-200 p-2 text-slate-700 lg:hidden"
+            className="rounded-lg border border-slate-200 p-2 text-slate-700 xl:hidden"
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -204,76 +205,33 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-slate-100 bg-white shadow-lg lg:hidden">
+        <div className="border-t border-slate-100 bg-white shadow-lg xl:hidden">
           <nav className="container grid gap-1 py-3">
             {links.map((link) => (
               <Link
-  href="/"
-  className="flex shrink-0 items-center gap-2 text-xl font-extrabold tracking-tight text-[#102b50]"
-  onClick={() => setMenuOpen(false)}
->
-  <span className="rounded-xl bg-blue-700 p-2 text-white">
-    <Building2 size={21} />
-  </span>
-  Estorix
-</Link>
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-800"
+              >
+                {link.label}
+              </Link>
             ))}
-
             {user ? (
               <>
-                <Link
-                  href="/dashboard"
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-emerald-50"
-                >
-                  My Dashboard
-                </Link>
-                <Link
-                  href="/my-properties"
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-emerald-50"
-                >
-                  My Properties
-                </Link>
-                <Link
-                  href="/saved"
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-emerald-50"
-                >
-                  Saved Properties
-                </Link>
-                {role === "admin" && (
-                  <Link
-                    href="/admin/properties"
-                    onClick={() => setMenuOpen(false)}
-                    className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-emerald-50"
-                  >
-                    Admin approvals
-                  </Link>
-                )}
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="px-3 py-3 text-left text-sm font-semibold text-red-600"
-                >
-                  Logout
-                </button>
+                <Link href="/account" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">My Profile</Link>
+                <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">My Dashboard</Link>
+                <Link href="/my-properties" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">My Properties</Link>
+                <Link href="/saved" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">Saved Properties</Link>
+                {role === "admin" && <Link href="/admin/properties" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">Admin approvals</Link>}
+                <button type="button" onClick={handleLogout} className="px-3 py-3 text-left text-sm font-semibold text-red-600">Logout</button>
               </>
             ) : (
-              <Link
-                href="/login"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-emerald-50"
-              >
+              <Link href="/login" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">
                 Login / Register
               </Link>
             )}
-
-            <Link
-              href="/sell"
-              onClick={() => setMenuOpen(false)}
-              className="btn btn-primary mt-2"
-            >
+            <Link href="/sell" onClick={() => setMenuOpen(false)} className="mt-2 inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-3 text-sm font-bold text-white">
               Post Property
             </Link>
           </nav>
