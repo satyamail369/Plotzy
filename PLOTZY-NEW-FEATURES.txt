@@ -1,0 +1,41 @@
+PLOTZY FEATURE UPDATE
+=====================
+
+Implemented in this package
+---------------------------
+1. Save property from search results
+   - List search cards now include Save property.
+   - Map result cards also include Save property.
+   - Bookmarks are saved to the signed-in user's own saved_properties rows, so an Admin bookmark is separate from a seller/customer bookmark.
+
+2. Map search
+   - Added List view / Map view controls to /properties.
+   - Property form now accepts optional latitude and longitude.
+   - Map view embeds OpenStreetMap centered on the first result with coordinates and provides exact Google Maps links for each result.
+   - If older listings do not have coordinates, their locality/city/state is used for the map link. Add coordinates to get the embedded map preview.
+
+3. Admin property verification
+   - Admin review queue shows pending listings and active listings that are not yet verified.
+   - Admin can approve/reject pending listings.
+   - After approval, Admin can mark an active listing as verified and add a verification note.
+   - Verified status is displayed on search cards, property details and the seller's My Properties page.
+   - Database trigger prevents non-admin users from changing verification fields.
+
+SUPABASE MIGRATION
+------------------
+Run this file in Supabase SQL Editor AFTER schema.sql and phase2-migration.sql:
+  supabase/202612300002_property_verification.sql
+
+The existing saved-properties permission fix is also included:
+  supabase/202612300001_fix_saved_properties_permissions.sql
+
+Verification is an administrative review flag, not a legal guarantee. Admin should only mark a listing verified after reviewing appropriate seller identity and property evidence. Keep original documents private; do not upload title deeds or identity documents into the public property-images bucket.
+
+MAP NOTES
+---------
+The map uses OpenStreetMap's public embed and Google Maps links; no paid map API key is required. Latitude/longitude are optional. Existing listings without coordinates can still open a map search using their locality and city.
+
+ADMIN PROPERTY LOCATION PICKER
+- Added /admin/properties/locations for admins to manage map coordinates for existing listings from any seller.
+- Admin can search an address/locality, click the map to choose the precise point, and save latitude/longitude.
+- See PLOTZY-MAP-LOCATION-ADMIN-GUIDE.txt and run supabase/202612300003_admin_property_map_coordinates.sql.

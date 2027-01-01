@@ -119,7 +119,7 @@ export function PropertyEngagement({ propertyId, sellerId }: Props) {
   }
 
   return (
-    <section className="mt-6 space-y-4 border-t border-slate-100 pt-5">
+    <section id="contact-owner" className="mt-6 scroll-mt-24 space-y-4 border-t border-slate-100 pt-5">
       <h3 className="text-lg font-bold">Interested in this property?</h3>
       <label className="block text-sm font-semibold">
         Your message

@@ -1,0 +1,31 @@
+PLOTZY - ADMIN PROPERTY MAP LOCATION PICKER
+
+WHAT WAS ADDED
+- New Admin page: /admin/properties/locations
+- Admin can select any existing property listing, including listings from other sellers.
+- Search a property address/locality to center the map (OpenStreetMap Nominatim).
+- Click the map to place the exact property pin and review latitude/longitude.
+- Save the coordinates to public.properties. Existing property map views can then use these coordinates.
+- Admin-only server action validates coordinate ranges and checks the signed-in user's Admin role.
+- Admin navigation and the Admin approvals page include a link to the location manager.
+
+SUPABASE MIGRATION
+Run this file in Supabase SQL Editor:
+supabase/202612300003_admin_property_map_coordinates.sql
+
+The current project schema already declares latitude and longitude, but the migration safely adds either column if missing and creates a partial index for listings with coordinates.
+
+HOW TO USE
+1. Sign in with an account whose profiles.role is 'admin'.
+2. Open Admin approvals -> Manage property map locations (or navigate to /admin/properties/locations).
+3. Select a listing from the left-hand list.
+4. Search its address/locality and click Find on map.
+5. Zoom in and click the actual plot/property location on the map.
+6. Confirm the displayed latitude and longitude, then click Save property location.
+7. Repeat for other listings.
+
+IMPORTANT
+- Coordinates are not guessed or automatically saved from a city/locality centroid. An Admin must confirm the exact pin.
+- The map uses Leaflet from unpkg and OpenStreetMap tiles. Address search uses the public Nominatim service and requires internet access. Nominatim is rate-limited; use the address search only when needed and click the map to fine-tune the pin.
+- This feature updates map coordinates only; it does not change the seller, price, listing status, verification status, or customer saved-property records.
+- The Admin page loads at most 500 latest listings. If the marketplace grows beyond 500, add pagination or a server-side filter.

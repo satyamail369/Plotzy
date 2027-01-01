@@ -188,6 +188,35 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Free-to-use promise */}
+      <section className="container pt-8 md:pt-10">
+        <div className="relative overflow-hidden rounded-3xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-white to-blue-50 px-6 py-7 shadow-sm md:px-9 md:py-8">
+          <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-emerald-200/30 blur-2xl" />
+          <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-emerald-800">
+                <BadgeCheck size={15} /> 100% free on Plotzy
+              </span>
+              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#102b50] sm:text-3xl">
+                Find properties. Connect directly. Pay nothing.
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600 md:text-base">
+                Plotzy makes property discovery simple and accessible. Post your property or contact owners about a listing without paying platform fees. No posting charges. No contact charges. Just a simpler way to buy, sell or rent.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#17385f]">
+                <span className="inline-flex items-center gap-2"><CheckCircle2 size={17} className="text-emerald-600" /> Free property posting</span>
+                <span className="inline-flex items-center gap-2"><CheckCircle2 size={17} className="text-emerald-600" /> Free owner contact</span>
+                <span className="inline-flex items-center gap-2"><CheckCircle2 size={17} className="text-emerald-600" /> No platform fees</span>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-3 md:flex-col">
+              <Link href="/sell" className="estorix-primary-btn">Post for free <ArrowRight size={16} /></Link>
+              <Link href="/properties" className="estorix-secondary-btn">Find a property</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Categories */}
       <section className="container py-14 md:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4">

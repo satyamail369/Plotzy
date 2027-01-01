@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { Property } from "@/lib/types";
-import { approveProperty, rejectProperty } from "./actions";
+import { approveProperty, rejectProperty, verifyProperty } from "./actions";
 
 export default async function AdminProperties() {
   const supabase = await createClient();
@@ -31,7 +31,7 @@ export default async function AdminProperties() {
   const { data, error } = await supabase
     .from("properties")
     .select("*")
-    .eq("status", "pending")
+    .or("status.eq.pending,and(status.eq.active,is_verified.eq.false)")
     .order("created_at", { ascending: true });
 
   const rows = (data ?? []) as Property[];
@@ -39,7 +39,7 @@ export default async function AdminProperties() {
   // Server-side diagnostics appear in the terminal running `npm run dev`.
   console.log("ADMIN USER:", user.id);
   console.log("ADMIN ROLE:", profile.role);
-  console.log("PENDING PROPERTY COUNT:", rows.length);
+  console.log("REVIEW / VERIFICATION QUEUE COUNT:", rows.length);
   console.log("PENDING PROPERTY QUERY ERROR:", error?.message ?? null);
   console.log("PENDING PROPERTY IDS:", rows.map((property) => property.id));
 
@@ -49,11 +49,12 @@ export default async function AdminProperties() {
         Administration
       </p>
       <h1 className="mt-2 text-3xl font-extrabold text-[#10243a]">
-        Property approval queue
+        Property review & verification queue
       </h1>
       <p className="mt-2 text-sm text-slate-500">
-        Review listing details before making them visible to the public.
+        Approve submitted listings, then separately verify ownership and listing information after reviewing supporting evidence.
       </p>
+      <div className="mt-5"><a href="/admin/properties/locations" className="btn btn-outline">Manage property map locations</a></div>
 
       {error ? (
         <div className="card mt-7 p-5 text-red-700">
@@ -78,6 +79,10 @@ export default async function AdminProperties() {
                   <p className="mt-3 max-w-3xl whitespace-pre-line text-sm text-slate-600">
                     {property.description}
                   </p>
+                  <p className="mt-2 text-xs font-semibold">
+                    Status: <span className="capitalize">{property.status}</span> · {property.is_verified ? "Verified" : "Not verified"}
+                  </p>
+                  {property.verification_note && <p className="mt-1 text-xs text-slate-500">Verification note: {property.verification_note}</p>}
                   <p className="mt-2 text-xs text-slate-500">
                     Submitted {new Date(property.created_at).toLocaleString("en-IN")}
                   </p>
@@ -91,24 +96,25 @@ export default async function AdminProperties() {
               </div>
 
               <div className="mt-5 flex flex-wrap items-end gap-3 border-t border-slate-100 pt-4">
-                <form action={approveProperty}>
-                  <input type="hidden" name="id" value={property.id} />
-                  <button className="btn btn-primary">Approve &amp; publish</button>
-                </form>
-                <form
-                  action={rejectProperty}
-                  className="flex min-w-64 flex-1 flex-wrap items-center gap-2"
-                >
-                  <input type="hidden" name="id" value={property.id} />
-                  <input
-                    className="field min-w-48 flex-1"
-                    name="reason"
-                    placeholder="Reason for rejection (optional)"
-                  />
-                  <button className="btn btn-outline border-red-200 text-red-700">
-                    Reject
-                  </button>
-                </form>
+                {property.status === "pending" && <>
+                  <form action={approveProperty}>
+                    <input type="hidden" name="id" value={property.id} />
+                    <button className="btn btn-primary">Approve &amp; publish</button>
+                  </form>
+                  <form action={rejectProperty} className="flex min-w-64 flex-1 flex-wrap items-center gap-2">
+                    <input type="hidden" name="id" value={property.id} />
+                    <input className="field min-w-48 flex-1" name="reason" placeholder="Reason for rejection (optional)" />
+                    <button className="btn btn-outline border-red-200 text-red-700">Reject</button>
+                  </form>
+                </>}
+                {property.status === "active" && !property.is_verified && (
+                  <form action={verifyProperty} className="flex w-full flex-wrap items-center gap-2">
+                    <input type="hidden" name="id" value={property.id} />
+                    <input className="field min-w-56 flex-1" name="verification_note" maxLength={1000} placeholder="What was checked? (e.g. owner ID and title deed reviewed)" />
+                    <button className="btn btn-primary">Mark as verified</button>
+                  </form>
+                )}
+                {property.is_verified && <span className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-bold text-emerald-700">Verified listing</span>}
               </div>
             </article>
           ))}
@@ -116,7 +122,7 @@ export default async function AdminProperties() {
       ) : (
         <div className="card mt-8 p-10 text-center">
           <h2 className="text-xl font-bold text-[#10243a]">
-            No listings waiting for approval
+            No listings waiting for review or verification
           </h2>
           <p className="mt-2 text-sm text-slate-500">
             New pending listings will appear here.

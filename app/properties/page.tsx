@@ -4,6 +4,7 @@ import { SearchX, ChevronLeft, ChevronRight, SlidersHorizontal, MapPin } from "l
 import { createClient } from "@/lib/supabase/server";
 import type { Property } from "@/lib/types";
 import { PropertyCard } from "@/components/property-card";
+import { PropertyMapView } from "@/components/property-map-view";
 
 const PAGE_SIZE = 24;
 
@@ -16,6 +17,8 @@ export default async function Properties({ searchParams }: Props) {
 
   const get = (key: string) =>
     typeof params[key] === "string" ? String(params[key]).trim() : "";
+
+  const view = get("view") === "map" ? "map" : "list";
 
   const requestedPage = Math.max(
     1,
@@ -101,6 +104,19 @@ export default async function Properties({ searchParams }: Props) {
 
     const queryString = search.toString();
 
+    return queryString ? `/properties?${queryString}` : "/properties";
+  };
+
+  const makeViewUrl = (nextView: "list" | "map") => {
+    const search = new URLSearchParams();
+    for (const [key, value] of Object.entries(params)) {
+      if (key !== "page" && key !== "view" && typeof value === "string" && value.trim()) {
+        search.set(key, value.trim());
+      }
+    }
+    if (currentPage > 1) search.set("page", String(currentPage));
+    if (nextView === "map") search.set("view", "map");
+    const queryString = search.toString();
     return queryString ? `/properties?${queryString}` : "/properties";
   };
 
@@ -329,9 +345,10 @@ export default async function Properties({ searchParams }: Props) {
               </p>
             </div>
 
-            <span className="text-xs font-medium text-slate-500">
-              Latest listings first
-            </span>
+            <div className="flex items-center gap-2">
+              <Link href={makeViewUrl("list")} className={`rounded-lg px-3 py-2 text-xs font-bold ${view === "list" ? "bg-emerald-700 text-white" : "border border-slate-200 text-slate-600"}`}>List view</Link>
+              <Link href={makeViewUrl("map")} className={`rounded-lg px-3 py-2 text-xs font-bold ${view === "map" ? "bg-emerald-700 text-white" : "border border-slate-200 text-slate-600"}`}>Map view</Link>
+            </div>
           </div>
 
           {error ? (
@@ -343,15 +360,15 @@ export default async function Properties({ searchParams }: Props) {
             </div>
           ) : rows.length ? (
             <>
-              {/* Horizontal property cards */}
-              <div className="space-y-4">
-                {rows.map((property) => (
-                  <PropertyCard
-                    key={property.id}
-                    property={property}
-                  />
-                ))}
-              </div>
+              {view === "map" ? (
+                <PropertyMapView properties={rows} />
+              ) : (
+                <div className="space-y-4">
+                  {rows.map((property) => (
+                    <PropertyCard key={property.id} property={property} />
+                  ))}
+                </div>
+              )}
 
               {/* Pagination */}
               {totalPages > 1 && (

@@ -23,6 +23,10 @@ create index if not exists site_visits_buyer_idx on public.site_visits(buyer_id,
 create index if not exists site_visits_seller_idx on public.site_visits(seller_id,preferred_at);
 
 alter table public.saved_properties enable row level security;
+
+-- Table privileges are required in addition to the RLS policy below.
+-- RLS still restricts each authenticated user to their own saved rows.
+grant select, insert, delete on table public.saved_properties to authenticated;
 alter table public.property_enquiries enable row level security;
 alter table public.site_visits enable row level security;
 

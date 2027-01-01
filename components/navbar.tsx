@@ -167,13 +167,10 @@ export function Navbar() {
                     </Link>
                   ))}
                   {role === "admin" && (
-                    <Link
-                      href="/admin/properties"
-                      onClick={() => setAccountOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-blue-50"
-                    >
-                      Admin approvals
-                    </Link>
+                    <>
+                      <Link href="/admin/properties" onClick={() => setAccountOpen(false)} className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-blue-50">Admin approvals</Link>
+                      <Link href="/admin/properties/locations" onClick={() => setAccountOpen(false)} className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-blue-50">Property map locations</Link>
+                    </>
                   )}
                   <button
                     type="button"
@@ -205,33 +202,36 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-slate-100 bg-white shadow-lg xl:hidden">
-          <nav className="container grid gap-1 py-3">
+        <div className="absolute right-0 top-full z-50 w-72 max-w-[calc(100vw-1rem)] border-t border-slate-100 bg-white shadow-xl xl:hidden">
+          <nav className="grid justify-items-stretch gap-1 py-3 pl-3 pr-4">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-800"
+                className="w-full rounded-lg px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-800"
               >
                 {link.label}
               </Link>
             ))}
             {user ? (
               <>
-                <Link href="/account" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">My Profile</Link>
-                <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">My Dashboard</Link>
-                <Link href="/my-properties" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">My Properties</Link>
-                <Link href="/saved" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">Saved Properties</Link>
-                {role === "admin" && <Link href="/admin/properties" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">Admin approvals</Link>}
-                <button type="button" onClick={handleLogout} className="px-3 py-3 text-left text-sm font-semibold text-red-600">Logout</button>
+                <Link href="/account" onClick={() => setMenuOpen(false)} className="w-full rounded-lg px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-blue-50">My Profile</Link>
+                <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="w-full rounded-lg px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-blue-50">My Dashboard</Link>
+                <Link href="/my-properties" onClick={() => setMenuOpen(false)} className="w-full rounded-lg px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-blue-50">My Properties</Link>
+                <Link href="/saved" onClick={() => setMenuOpen(false)} className="w-full rounded-lg px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-blue-50">Saved Properties</Link>
+                {role === "admin" && <>
+                  <Link href="/admin/properties" onClick={() => setMenuOpen(false)} className="w-full rounded-lg px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-blue-50">Admin approvals</Link>
+                  <Link href="/admin/properties/locations" onClick={() => setMenuOpen(false)} className="w-full rounded-lg px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-blue-50">Property map locations</Link>
+                </>}
+                <button type="button" onClick={handleLogout} className="w-full px-3 py-3 text-left text-sm font-semibold text-red-600">Logout</button>
               </>
             ) : (
-              <Link href="/login" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">
+              <Link href="/login" onClick={() => setMenuOpen(false)} className="w-full rounded-lg px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-blue-50">
                 Login / Register
               </Link>
             )}
-            <Link href="/sell" onClick={() => setMenuOpen(false)} className="mt-2 inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-3 text-sm font-bold text-white">
+            <Link href="/sell" onClick={() => setMenuOpen(false)} className="mt-2 inline-flex w-full items-center justify-center rounded-lg bg-blue-700 px-4 py-3 text-sm font-bold text-white">
               Post Property
             </Link>
           </nav>

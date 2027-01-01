@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { MapLocationPicker } from "@/components/map-location-picker";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 const amenitiesList = ["Parking", "Lift", "Security", "Power backup", "Water supply", "Garden", "Gym", "Swimming pool", "Road access", "Compound wall"];
 
-type Existing = { id: string; title: string; description: string | null; category: string; property_type: string; listing_type: string; price: number; area_value: number; area_unit: string; state: string; district?: string | null; city: string; locality: string | null; postal_code?: string | null; bedrooms: number | null; bathrooms: number | null; balconies?: number | null; furnishing_status?: string | null; facing: string | null; amenities?: string[] | null; };
+type Existing = { id: string; poster_type?: "owner" | "agent" | "others" | null; title: string; description: string | null; category: string; property_type: string; listing_type: string; price: number; area_value: number; area_unit: string; state: string; district?: string | null; city: string; locality: string | null; postal_code?: string | null; bedrooms: number | null; bathrooms: number | null; balconies?: number | null; furnishing_status?: string | null; facing: string | null; latitude?: number | null; longitude?: number | null; amenities?: string[] | null; };
 export function PropertyForm({ initial }: { initial?: Existing }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -17,6 +18,13 @@ export function PropertyForm({ initial }: { initial?: Existing }) {
   const isLand = category === "agricultural" || ["Residential Plot", "Agricultural Land"].includes(propertyType);
   const showResidentialDetails = category === "residential" && !isLand;
   const [files, setFiles] = useState<File[]>([]);
+  const [mapLocation, setMapLocation] = useState<{ lat: number; lng: number } | null>(() =>
+    initial?.latitude != null && initial?.longitude != null
+      ? { lat: Number(initial.latitude), lng: Number(initial.longitude) }
+      : null
+  );
+  const updateMapLocation = useCallback((point: { lat: number; lng: number }) => setMapLocation(point), []);
+  const initialMapSearch = [initial?.locality, initial?.city, initial?.district, initial?.state, initial?.postal_code].filter(Boolean).join(", ");
   const isEdit = Boolean(initial?.id);
 
   async function submit(formData: FormData) {
@@ -27,6 +35,7 @@ export function PropertyForm({ initial }: { initial?: Existing }) {
 
     const payload = {
       owner_id: user.id,
+      poster_type: String(formData.get("poster_type") ?? ""),
       title: String(formData.get("title") ?? "").trim(),
       description: String(formData.get("description") ?? "").trim(),
       category: String(formData.get("category")),
@@ -45,11 +54,13 @@ export function PropertyForm({ initial }: { initial?: Existing }) {
       balconies: showResidentialDetails && formData.get("balconies") ? Number(formData.get("balconies")) : null,
       furnishing_status: showResidentialDetails ? String(formData.get("furnishing_status") ?? "").trim() || null : null,
       facing: String(formData.get("facing") ?? "").trim() || null,
+      latitude: mapLocation?.lat ?? null,
+      longitude: mapLocation?.lng ?? null,
       amenities: selectedAmenities,
       status: "pending" as const,
     };
-    if (payload.title.length < 8 || !payload.city || !payload.state || payload.price < 0 || payload.area_value <= 0) {
-      setError("Please enter a title (at least 8 characters), location, valid price and area."); setBusy(false); return;
+    if (payload.title.length < 8 || !["owner", "agent", "others"].includes(payload.poster_type) || !payload.city || !payload.state || payload.price < 0 || payload.area_value <= 0) {
+      setError("Please enter a title, choose who is posting, and provide a valid location, price and area."); setBusy(false); return;
     }
 
     const { owner_id: _ownerId, ...editablePayload } = payload;
@@ -73,11 +84,12 @@ export function PropertyForm({ initial }: { initial?: Existing }) {
 
   return <form action={submit} className="space-y-7">
     <section className="card space-y-4 p-5 md:p-7"><div><h2 className="text-lg font-bold text-[#10243a]">Basic information</h2><p className="mt-1 text-sm text-slate-500">Describe the property clearly.</p></div>
+      <label className="block text-sm font-semibold">Posted by *<select className="field mt-2" name="poster_type" required defaultValue={initial?.poster_type ?? "owner"}><option value="owner">Owner</option><option value="agent">Agent</option><option value="others">Others</option></select></label>
       <label className="block text-sm font-semibold">Property title *<input className="field mt-2" name="title" required minLength={8} maxLength={160} defaultValue={initial?.title} placeholder="Example: East-facing 2 BHK apartment near main road"/></label>
       <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold">Category *<select className="field mt-2" name="category" value={category} onChange={e => { const next = e.target.value; setCategory(next); if (next === "agricultural") setPropertyType("Agricultural Land"); else if (next === "residential" && propertyType === "Agricultural Land") setPropertyType("Apartment"); }}><option value="residential">Residential</option><option value="commercial">Commercial</option><option value="agricultural">Agricultural land</option></select></label><label className="text-sm font-semibold">Property type *<select className="field mt-2" name="property_type" value={propertyType} onChange={e => setPropertyType(e.target.value)}><option>Apartment</option><option>Independent House</option><option>Villa</option><option>Residential Plot</option><option>Commercial Shop</option><option>Office Space</option><option>Warehouse</option><option>Agricultural Land</option><option>Farm House</option></select></label><label className="text-sm font-semibold">Listing type *<select className="field mt-2" name="listing_type" defaultValue={initial?.listing_type ?? "sale"}><option value="sale">For sale</option><option value="rent">For rent</option></select></label><label className="text-sm font-semibold">Price (₹) *<input className="field mt-2" name="price" type="number" min="0" step="1" required defaultValue={initial?.price}/></label></div>
       <label className="block text-sm font-semibold">Description<textarea className="field mt-2 min-h-28" name="description" defaultValue={initial?.description ?? ""} placeholder="Mention the property's condition, nearby facilities and special features."/></label>
     </section>
-    <section className="card space-y-4 p-5 md:p-7"><h2 className="text-lg font-bold text-[#10243a]">Area and location</h2><div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold">Area *<input className="field mt-2" name="area_value" type="number" min="0.01" step="0.01" required defaultValue={initial?.area_value}/></label><label className="text-sm font-semibold">Area unit<select className="field mt-2" name="area_unit" defaultValue={initial?.area_unit ?? "sqft"}><option value="sqft">Square feet</option><option value="sqyd">Square yards</option><option value="acre">Acres</option><option value="cent">Cents</option></select></label><label className="text-sm font-semibold">State *<select className="field mt-2" name="state" defaultValue={initial?.state ?? "Telangana"}><option>Telangana</option><option>Andhra Pradesh</option><option>Karnataka</option><option>Tamil Nadu</option><option>Maharashtra</option><option>Other</option></select></label><label className="text-sm font-semibold">District<input className="field mt-2" name="district" defaultValue={initial?.district ?? ""}/></label><label className="text-sm font-semibold">City / Town *<input className="field mt-2" name="city" required defaultValue={initial?.city} placeholder="Hyderabad, Bhimavaram, Eluru"/></label><label className="text-sm font-semibold">Locality<input className="field mt-2" name="locality" defaultValue={initial?.locality ?? ""} placeholder="Area / colony / village"/></label><label className="text-sm font-semibold">PIN code<input className="field mt-2" name="postal_code" inputMode="numeric" pattern="[0-9]{6}" defaultValue={initial?.postal_code ?? ""}/></label><label className="text-sm font-semibold">Facing / Direction<input className="field mt-2" name="facing" defaultValue={initial?.facing ?? ""} placeholder="East / West / North / South"/></label></div></section>
+    <section className="card space-y-4 p-5 md:p-7"><h2 className="text-lg font-bold text-[#10243a]">Area and location</h2><div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold">Area *<input className="field mt-2" name="area_value" type="number" min="0.01" step="0.01" required defaultValue={initial?.area_value}/></label><label className="text-sm font-semibold">Area unit<select className="field mt-2" name="area_unit" defaultValue={initial?.area_unit ?? "sqft"}><option value="sqft">Square feet</option><option value="sqyd">Square yards</option><option value="acre">Acres</option><option value="cent">Cents</option></select></label><label className="text-sm font-semibold">State *<select className="field mt-2" name="state" defaultValue={initial?.state ?? "Telangana"}><option>Telangana</option><option>Andhra Pradesh</option><option>Karnataka</option><option>Tamil Nadu</option><option>Maharashtra</option><option>Other</option></select></label><label className="text-sm font-semibold">District<input className="field mt-2" name="district" defaultValue={initial?.district ?? ""}/></label><label className="text-sm font-semibold">City / Town *<input className="field mt-2" name="city" required defaultValue={initial?.city} placeholder="Hyderabad, Bhimavaram, Eluru"/></label><label className="text-sm font-semibold">Locality<input className="field mt-2" name="locality" defaultValue={initial?.locality ?? ""} placeholder="Area / colony / village"/></label><label className="text-sm font-semibold">PIN code<input className="field mt-2" name="postal_code" inputMode="numeric" pattern="[0-9]{6}" defaultValue={initial?.postal_code ?? ""}/></label><div className="sm:col-span-2"><MapLocationPicker value={mapLocation} onChange={updateMapLocation} initialSearch={initialMapSearch}/></div><label className="text-sm font-semibold">Facing / Direction<input className="field mt-2" name="facing" defaultValue={initial?.facing ?? ""} placeholder="East / West / North / South"/></label></div></section>
     <section className="card space-y-4 p-5 md:p-7"><h2 className="text-lg font-bold text-[#10243a]">Property details</h2>{showResidentialDetails ? <><div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold">Bedrooms<input className="field mt-2" name="bedrooms" type="number" min="0" defaultValue={initial?.bedrooms ?? ""}/></label><label className="text-sm font-semibold">Bathrooms<input className="field mt-2" name="bathrooms" type="number" min="0" defaultValue={initial?.bathrooms ?? ""}/></label><label className="text-sm font-semibold">Balconies<input className="field mt-2" name="balconies" type="number" min="0" defaultValue={initial?.balconies ?? ""}/></label><label className="text-sm font-semibold">Furnishing status<select className="field mt-2" name="furnishing_status" defaultValue={initial?.furnishing_status ?? "Unfurnished"}><option value="Fully Furnished">Fully Furnished</option><option value="Semi-Furnished">Semi-Furnished</option><option value="Unfurnished">Unfurnished</option></select></label></div></> : <p className="rounded-lg bg-slate-50 p-3 text-sm text-slate-600">{isLand ? "Plot / Land selected: residential fields such as bedrooms, bathrooms, balconies and furnishing are not required." : "Residential room and furnishing details are not applicable to this property category."}</p>}<div><p className="mb-3 text-sm font-semibold">Amenities</p><div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{amenitiesList.map(a=><label key={a} className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={selectedAmenities.includes(a)} onChange={e=>setSelectedAmenities(old=>e.target.checked?[...old,a]:old.filter(x=>x!==a))}/>{a}</label>)}</div></div></section>
     <section className="card space-y-3 p-5 md:p-7"><h2 className="text-lg font-bold text-[#10243a]">Property photos</h2><p className="text-sm text-slate-500">Upload JPG, PNG or WebP images, up to 5 MB each. The first new image becomes the cover photo.</p><input className="field" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e=>setFiles(Array.from(e.target.files ?? []).filter(f=>f.size<=5*1024*1024).slice(0,8))}/><p className="text-xs text-slate-500">{files.length} new image(s) selected. Maximum 8 new images.</p></section>
     {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
