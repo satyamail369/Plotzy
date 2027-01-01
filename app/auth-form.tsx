@@ -12,6 +12,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
@@ -53,6 +54,9 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       const normalizedEmail = email.trim().toLowerCase();
 
       if (mode === "register") {
+        if (!privacyAccepted) {
+          throw new Error("Please acknowledge the Privacy Policy before creating your account.");
+        }
         const normalizedPhone = normalizeIndianMobile(phone);
         if (!/^[6-9]\d{9}$/.test(normalizedPhone)) {
           throw new Error("Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.");
@@ -66,6 +70,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
               full_name: name.trim(),
               phone: normalizedPhone,
               role: "customer",
+              privacy_notice_accepted_at: new Date().toISOString(),
             },
           },
         });
@@ -208,6 +213,20 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           onChange={(e) => setPassword(e.target.value)}
         />
       </label>
+      {mode === "register" && (
+        <label className="flex items-start gap-2 text-xs font-normal leading-5 text-slate-600">
+          <input
+            type="checkbox"
+            required
+            checked={privacyAccepted}
+            onChange={(e) => setPrivacyAccepted(e.target.checked)}
+            className="mt-1 h-4 w-4 shrink-0 accent-emerald-700"
+          />
+          <span>
+            I have read the <a className="font-semibold text-emerald-700 underline" href="/privacy-policy" target="_blank" rel="noreferrer">Privacy Policy</a> and acknowledge how Plotzy handles my information. I also agree to the <a className="font-semibold text-emerald-700 underline" href="/terms" target="_blank" rel="noreferrer">Terms &amp; Conditions</a>.
+          </span>
+        </label>
+      )}
       <button disabled={busy} className="btn btn-primary w-full disabled:opacity-60">
         {busy ? "Please wait..." : mode === "login" ? "Login" : "Create account"}
       </button>

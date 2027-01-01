@@ -17,7 +17,8 @@ const transporter = nodemailer.createTransport({
 export async function sendPlotzyEmail(
   to: string,
   subject: string,
-  html: string
+  html: string,
+  text?: string
 ) {
   try {
     const info = await transporter.sendMail({
@@ -25,6 +26,7 @@ export async function sendPlotzyEmail(
       to,
       subject,
       html,
+      ...(text ? { text } : {}),
     });
 
     console.log("PLOTZY EMAIL RESULT:", {

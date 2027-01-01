@@ -18,6 +18,10 @@ import { createClient } from "@/lib/supabase/server";
 import type { Property } from "@/lib/types";
 import { HomePropertyCard } from "@/components/home-property-card";
 
+// The homepage loads featured listings through the cookie-aware Supabase server client.
+// Mark it dynamic so Next.js does not try to prerender a request that uses cookies().
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Estorix | Find Your Perfect Property",
   description:
@@ -37,6 +41,7 @@ async function getFeatured(): Promise<Property[]> {
       .from("properties")
       .select("*")
       .eq("status", "active")
+      .gt("expires_at", new Date().toISOString())
       .order("created_at", { ascending: false })
       .limit(3);
 

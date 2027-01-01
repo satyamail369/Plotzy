@@ -31,7 +31,8 @@ export default async function Properties({ searchParams }: Props) {
     let query = supabase
       .from("properties")
       .select("*", { count: "exact" })
-      .eq("status", "active");
+      .eq("status", "active")
+      .gt("expires_at", new Date().toISOString());
 
     if (get("city")) query = query.ilike("city", `%${get("city")}%`);
     if (get("locality")) query = query.ilike("locality", `%${get("locality")}%`);
