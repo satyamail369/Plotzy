@@ -146,12 +146,12 @@ export default async function HomePage() {
             <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-blue-200/60 blur-2xl" />
             <div className="relative overflow-hidden rounded-[1.8rem] border border-white shadow-2xl shadow-blue-950/20">
               <Image
-                src="/images/dhathriva-hero.jpg"
+                src="/images/estorix-hero.jpg"
                 alt="Modern luxury home with a welcoming family"
                 width={886}
                 height={384}
                 priority
-                className="h-[270px] w-full object-cover sm:h-[340px] md:h-[390px]"
+                className="h-[270px] w-full object-cover object-[78%_center] sm:h-[340px] sm:object-center md:h-[390px]"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071e3e]/75 to-transparent p-5 pt-16 text-white">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-100">
