@@ -1,4 +1,4 @@
-# Plotzy Google sign-in update
+# Dhathriva Google sign-in update
 
 ## Files
 - `app/auth-form.tsx`: updated form. Google sign-in is shown only in login mode. Existing email/password login, registration, required phone number, and duplicate-email message are retained.
@@ -24,5 +24,5 @@ Do not put the Google Client Secret or Supabase service-role key in frontend cod
 
 ## Notes
 - This code starts OAuth and handles the callback exchange. Google Cloud and Supabase provider configuration are still required.
-- It does not automatically add a phone number to Google-created profiles. A Google user who has no phone number in their Plotzy profile may need to add one later.
+- It does not automatically add a phone number to Google-created profiles. A Google user who has no phone number in their Dhathriva profile may need to add one later.
 - Build/test against your actual project before deployment. The callback route assumes your existing Supabase server helper uses the standard `createClient()` API.

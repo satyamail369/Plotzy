@@ -1,13 +1,13 @@
 
 import { NextResponse } from "next/server";
-import { sendPlotzyEmail } from "@/lib/email";
+import { sendDhathrivaEmail } from "@/lib/email";
 
 export async function GET() {
   try {
-    await sendPlotzyEmail(
+    await sendDhathrivaEmail(
       process.env.GMAIL_USER!,
-      "Plotzy SMTP Test",
-      "<h2>Congratulations!</h2><p>Plotzy Gmail SMTP is working successfully.</p>"
+      "Dhathriva SMTP Test",
+      "<h2>Congratulations!</h2><p>Dhathriva Gmail SMTP is working successfully.</p>"
     );
 
     return NextResponse.json({

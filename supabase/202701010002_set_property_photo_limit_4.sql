@@ -1,4 +1,4 @@
--- Plotzy: reduce the maximum number of photos per property from 20 to 4.
+-- Dhathriva: reduce the maximum number of photos per property from 20 to 4.
 -- Run this migration in Supabase SQL Editor if migration 001 was already applied.
 
 CREATE OR REPLACE FUNCTION public.enforce_property_image_limit()

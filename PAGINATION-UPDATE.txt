@@ -1,4 +1,4 @@
-Plotzy property listing pagination update
+Dhathriva property listing pagination update
 
 File replaced:
   app/properties/page.tsx

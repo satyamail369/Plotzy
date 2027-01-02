@@ -126,7 +126,7 @@ export default async function Properties({ searchParams }: Props) {
       {/* Page heading */}
       <div className="mb-7">
         <p className="text-sm font-bold uppercase tracking-wider text-emerald-700">
-          Plotzy Property Marketplace
+          Dhathriva Property Marketplace
         </p>
 
         <h1 className="mt-2 text-2xl font-extrabold text-[#10243a] sm:text-3xl">

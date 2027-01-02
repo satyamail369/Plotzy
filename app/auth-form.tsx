@@ -184,7 +184,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
               aria-describedby="phone-help"
             />
             <span id="phone-help" className="mt-1 block text-xs font-normal text-slate-500">
-              Enter an Indian mobile number. This will be saved to your Plotzy profile.
+              Enter an Indian mobile number. This will be saved to your Dhathriva profile.
             </span>
           </label>
         </>
@@ -223,7 +223,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             className="mt-1 h-4 w-4 shrink-0 accent-emerald-700"
           />
           <span>
-            I have read the <a className="font-semibold text-emerald-700 underline" href="/privacy-policy" target="_blank" rel="noreferrer">Privacy Policy</a> and acknowledge how Plotzy handles my information. I also agree to the <a className="font-semibold text-emerald-700 underline" href="/terms" target="_blank" rel="noreferrer">Terms &amp; Conditions</a>.
+            I have read the <a className="font-semibold text-emerald-700 underline" href="/privacy-policy" target="_blank" rel="noreferrer">Privacy Policy</a> and acknowledge how Dhathriva handles my information. I also agree to the <a className="font-semibold text-emerald-700 underline" href="/terms" target="_blank" rel="noreferrer">Terms &amp; Conditions</a>.
           </span>
         </label>
       )}

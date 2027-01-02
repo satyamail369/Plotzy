@@ -1,10 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Building2,
   Menu,
   PlusCircle,
   UserCircle,
@@ -101,22 +101,21 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-blue-100 bg-white/95 backdrop-blur">
-      <div className="container flex h-[72px] items-center justify-between gap-4">
+      <div className="container flex h-[82px] items-center justify-between gap-4">
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2 text-xl font-extrabold tracking-tight text-[#102b50]"
           onClick={() => setMenuOpen(false)}
-          aria-label="Estorix home"
+          aria-label="Dhathriva home"
         >
-          <span className="rounded-xl bg-blue-700 p-2 text-white">
-            <Building2 size={22} />
-          </span>
-          <span>
-            Estorix
-            <span className="block text-[9px] font-semibold tracking-wide text-slate-500">
-              FIND YOUR PERFECT PROPERTY
-            </span>
-          </span>
+          <Image
+            src="/images/dhathriva-logo.png"
+            alt="Dhathriva — Where Dreams Find Land"
+            width={1774}
+            height={887}
+            priority
+            className="h-[66px] w-[132px] object-contain sm:h-[78px] sm:w-[156px]"
+          />
         </Link>
 
         <nav className="hidden items-center gap-4 text-[13px] font-bold text-slate-700 xl:flex">

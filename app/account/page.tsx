@@ -14,7 +14,7 @@ export default async function Account() {
   return (
     <main className="container py-14">
       <h1 className="text-3xl font-extrabold text-[#10243a]">My Profile</h1>
-      <p className="mt-2 text-slate-500">Your Plotzy account information.</p>
+      <p className="mt-2 text-slate-500">Your Dhathriva account information.</p>
 
       <section className="card mt-7 max-w-2xl p-6">
         <div className="flex items-center gap-4 border-b border-slate-100 pb-5">

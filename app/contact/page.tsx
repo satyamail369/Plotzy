@@ -44,7 +44,7 @@ export default function ContactPage() {
     <main className="container min-h-[65vh] py-12 md:py-16">
       <div className="mx-auto max-w-5xl">
         <p className="text-sm font-bold uppercase tracking-widest text-emerald-700">We are here to help</p>
-        <h1 className="mt-3 text-4xl font-extrabold text-[#10243a]">Contact Plotzy</h1>
+        <h1 className="mt-3 text-4xl font-extrabold text-[#10243a]">Contact Dhathriva</h1>
         <p className="mt-4 max-w-2xl leading-7 text-slate-600">Have a question about a property, listing or your account? Send us a message using the form and our team can follow up.</p>
         <div className="mt-10 grid gap-8 md:grid-cols-[.8fr_1.2fr]">
           <aside className="rounded-2xl bg-[#10243a] p-7 text-white">
@@ -68,7 +68,7 @@ export default function ContactPage() {
             <label className="block text-sm font-semibold text-slate-700">Message *<textarea name="message" required minLength={10} maxLength={5000} rows={5} className="field mt-2" placeholder="Write your message here..." /></label>
             {status && <p role="status" className={`rounded-lg p-3 text-sm ${status.type === "success" ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-700"}`}>{status.message}</p>}
             <button disabled={busy} className="btn btn-primary w-full sm:w-auto" type="submit">{busy ? "Submitting..." : "Send message"}<Send size={16} className="ml-2" /></button>
-            <p className="text-xs text-slate-500">Your message is submitted to Plotzy for follow-up. Do not include passwords or sensitive personal information.</p>
+            <p className="text-xs text-slate-500">Your message is submitted to Dhathriva for follow-up. Do not include passwords or sensitive personal information.</p>
           </form>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient as createSupabaseAdminClient } from "@supabase/supabase-js";
-import { sendPlotzyEmail } from "@/lib/email";
+import { sendDhathrivaEmail } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -66,7 +66,7 @@ export async function POST(request: Request) {
     });
     const safeSubmittedAt = escapeHtml(submittedAt);
     const adminText = [
-      "NEW CONTACT US ENQUIRY - PLOTZY",
+      "NEW CONTACT US ENQUIRY - DHATHRIVA",
       "",
       `Customer name: ${name}`,
       `Customer email: ${email}`,
@@ -78,12 +78,12 @@ export async function POST(request: Request) {
       "CUSTOMER MESSAGE / DESCRIPTION:",
       message,
       "",
-      "Please sign in to Plotzy to review and follow up on this enquiry.",
+      "Please sign in to Dhathriva to review and follow up on this enquiry.",
     ].join("\n");
 
     const adminHtml = `<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#10243a;line-height:1.6">
-      <h2>New Contact Us enquiry – Plotzy</h2>
-      <p>A customer has submitted a message through the Plotzy website. Full details are below.</p>
+      <h2>New Contact Us enquiry – Dhathriva</h2>
+      <p>A customer has submitted a message through the Dhathriva website. Full details are below.</p>
       <h3>Customer details</h3>
       <table style="border-collapse:collapse;width:100%">
         <tr><td style="padding:9px;border:1px solid #cbd5e1;width:180px"><strong>Customer name</strong></td><td style="padding:9px;border:1px solid #cbd5e1">${safeName}</td></tr>
@@ -95,24 +95,24 @@ export async function POST(request: Request) {
       </table>
       <h3>Complete customer message / description</h3>
       <div style="padding:16px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;white-space:normal;overflow-wrap:anywhere">${safeMessage}</div>
-      <p>Please reply directly to the customer using the email address above, or sign in to Plotzy to follow up.</p>
+      <p>Please reply directly to the customer using the email address above, or sign in to Dhathriva to follow up.</p>
     </div>`;
 
     const customerText = [
       `Hello ${name},`,
       "",
-      "Thank you for contacting Plotzy.",
+      "Thank you for contacting Dhathriva.",
       `We have received your enquiry: ${subject}`,
       "Our team will review your message and get back to you if a response is required.",
       "",
       "Regards,",
-      "Plotzy Support Team",
+      "Dhathriva Support Team",
     ].join("\n");
     const customerHtml = `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#10243a;line-height:1.6">
-      <h2>Thank you for contacting Plotzy, ${safeName}.</h2>
+      <h2>Thank you for contacting Dhathriva, ${safeName}.</h2>
       <p>We have received your message about <strong>${safeSubject}</strong>.</p>
       <p>Our team will review your enquiry and get back to you if a response is required.</p>
-      <p>Regards,<br><strong>Plotzy Support Team</strong></p></div>`;
+      <p>Regards,<br><strong>Dhathriva Support Team</strong></p></div>`;
 
     let adminEmails: string[] = [];
     let adminEmailLookupFailed = false;
@@ -136,8 +136,8 @@ export async function POST(request: Request) {
     }
 
     const emailResults = await Promise.allSettled([
-      ...adminEmails.map((adminEmail) => sendPlotzyEmail(adminEmail, `New Contact Us enquiry: ${subject}`, adminHtml, adminText)),
-      sendPlotzyEmail(email, "We received your message – Plotzy", customerHtml, customerText),
+      ...adminEmails.map((adminEmail) => sendDhathrivaEmail(adminEmail, `New Contact Us enquiry: ${subject}`, adminHtml, adminText)),
+      sendDhathrivaEmail(email, "We received your message – Dhathriva", customerHtml, customerText),
     ]);
     const adminEmailCount = adminEmails.length;
     const adminEmailsSent = emailResults.slice(0, adminEmailCount).filter((result) => result.status === "fulfilled").length;

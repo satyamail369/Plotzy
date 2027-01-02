@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Plotzy",
-  description: "Learn how Plotzy collects, uses, stores and protects information when you use our property marketplace.",
+  title: "Privacy Policy | Dhathriva",
+  description: "Learn how Dhathriva collects, uses, stores and protects information when you use our property marketplace.",
 };
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
       <p className="text-sm font-bold uppercase tracking-widest text-emerald-700">Legal</p>
       <h1 className="mt-3 text-4xl font-extrabold text-[#10243a]">Privacy Policy</h1>
       <p className="mt-3 text-sm text-slate-500">Last updated: 1 January 2027</p>
-      <p className="mt-6 leading-7 text-slate-600">This Privacy Policy explains how Plotzy ("Plotzy", "we", "us" or "our") handles information when you visit or use our website, create an account, publish a property listing or contact another user. Please read it before using the service.</p>
+      <p className="mt-6 leading-7 text-slate-600">This Privacy Policy explains how Dhathriva ("Dhathriva", "we", "us" or "our") handles information when you visit or use our website, create an account, publish a property listing or contact another user. Please read it before using the service.</p>
 
       <Section title="1. Information we collect">
         <p><strong>Account information:</strong> name, email address, mobile number, authentication details and profile information you provide.</p>
@@ -39,9 +39,9 @@ export default function PrivacyPolicyPage() {
       </Section>
 
       <Section title="4. Service providers and sharing">
-        <p>Plotzy uses third-party infrastructure and service providers to operate the website. These currently include Supabase for authentication, database and file storage, Vercel for website hosting and analytics, and email infrastructure for service communications where configured.</p>
+        <p>Dhathriva uses third-party infrastructure and service providers to operate the website. These currently include Supabase for authentication, database and file storage, Vercel for website hosting and analytics, and email infrastructure for service communications where configured.</p>
         <p>Information may be processed by these providers to deliver their services to us, subject to their applicable terms and privacy practices. We do not publish your private account credentials. We do not sell personal information as a data-broker product.</p>
-        <p>We may also disclose information where reasonably necessary to protect users, enforce our terms, respond to lawful requests or protect the rights and security of Plotzy and others.</p>
+        <p>We may also disclose information where reasonably necessary to protect users, enforce our terms, respond to lawful requests or protect the rights and security of Dhathriva and others.</p>
       </Section>
 
       <Section title="5. Property listing duration and retention">
@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
       </Section>
 
       <Section title="9. Children">
-        <p>Plotzy is intended for people who can legally use a property marketplace and create an account. If you believe a child has provided personal information inappropriately, please contact us so we can review the concern.</p>
+        <p>Dhathriva is intended for people who can legally use a property marketplace and create an account. If you believe a child has provided personal information inappropriately, please contact us so we can review the concern.</p>
       </Section>
 
       <Section title="10. Changes to this policy">
@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
       </Section>
 
       <Section title="11. Contact and privacy requests">
-        <p>For privacy questions, requests or complaints, please contact Plotzy through the <Link className="font-semibold text-emerald-700 underline" href="/contact">Plotzy Contact page</Link>. Please include enough information for us to understand and verify your request. Do not send your password or authentication codes.</p>
+        <p>For privacy questions, requests or complaints, please contact Dhathriva through the <Link className="font-semibold text-emerald-700 underline" href="/contact">Dhathriva Contact page</Link>. Please include enough information for us to understand and verify your request. Do not send your password or authentication codes.</p>
       </Section>
       <p className="mt-10 rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-500">This page is a general website privacy notice and is not a substitute for legal advice. The website operator should review it against the actual deployed services, data flows, retention practices and applicable law before launch.</p>
     </main>

@@ -1,6 +1,6 @@
-# Plotzy property form + two-way enquiry messaging update
+# Dhathriva property form + two-way enquiry messaging update
 
-This update is based on the Plotzy `components/property-form.tsx` and dashboard file retrieved from the project Library.
+This update is based on the Dhathriva `components/property-form.tsx` and dashboard file retrieved from the project Library.
 
 ## Files in this package
 
@@ -8,15 +8,15 @@ This update is based on the Plotzy `components/property-form.tsx` and dashboard 
 - `app/dashboard/page.tsx` — adds the conversation panel to both seller-received and buyer-sent enquiry cards.
 - `components/enquiry-chat.tsx` — loads and sends messages for an enquiry; refreshes every five seconds.
 - `app/api/enquiry-messages/route.ts` — verifies the logged-in user is the buyer or seller, saves the message, and sends an email notification with Resend.
-- `supabase/plotzy-messaging-and-property-fields.sql` — adds the two residential fields and secure message table/RLS policies.
+- `supabase/dhathriva-messaging-and-property-fields.sql` — adds the two residential fields and secure message table/RLS policies.
 
 ## 1. Copy files into your project
 
-Copy the folders `components`, `app`, and `supabase` into the root of your Plotzy Next.js project. Merge folders rather than replacing your entire `app` or `components` directory. Back up your existing dashboard and property form first.
+Copy the folders `components`, `app`, and `supabase` into the root of your Dhathriva Next.js project. Merge folders rather than replacing your entire `app` or `components` directory. Back up your existing dashboard and property form first.
 
 ## 2. Run the SQL migration
 
-In Supabase Dashboard → SQL Editor, run `supabase/plotzy-messaging-and-property-fields.sql`.
+In Supabase Dashboard → SQL Editor, run `supabase/dhathriva-messaging-and-property-fields.sql`.
 
 The migration assumes your existing enquiry table is `public.property_enquiries` and has `id`, `buyer_id`, `seller_id`, and a `properties` relationship as used by the existing dashboard.
 
@@ -31,11 +31,11 @@ NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
 RESEND_API_KEY=re_YOUR_RESEND_API_KEY
-EMAIL_FROM=Plotzy <notifications@your-verified-domain.com>
+EMAIL_FROM=Dhathriva <notifications@your-verified-domain.com>
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-For production, set `NEXT_PUBLIC_SITE_URL` to your deployed Plotzy URL. Verify the sender domain in Resend. Never expose `SUPABASE_SERVICE_ROLE_KEY` with a `NEXT_PUBLIC_` prefix or import it into a client component.
+For production, set `NEXT_PUBLIC_SITE_URL` to your deployed Dhathriva URL. Verify the sender domain in Resend. Never expose `SUPABASE_SERVICE_ROLE_KEY` with a `NEXT_PUBLIC_` prefix or import it into a client component.
 
 The API saves the message even when email delivery is unavailable. The chat shows a warning if the notification was not sent.
 
@@ -63,4 +63,4 @@ Use two separate accounts: send an enquiry as the buyer, sign in as the seller a
 - Residential properties show Bedrooms, Bathrooms, Balconies, and Furnishing Status (Fully Furnished, Semi-Furnished, Unfurnished).
 - Commercial listings do not show residential room/furnishing fields.
 - Existing `seller_response` values remain visible for older enquiries; new ongoing communication is stored in `enquiry_messages`.
-- The email link opens the relevant enquiry card in the dashboard. Email replies are not imported as chat messages; users reply after signing in to Plotzy.
+- The email link opens the relevant enquiry card in the dashboard. Email replies are not imported as chat messages; users reply after signing in to Dhathriva.

@@ -14,7 +14,7 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-export async function sendPlotzyEmail(
+export async function sendDhathrivaEmail(
   to: string,
   subject: string,
   html: string,
@@ -22,14 +22,14 @@ export async function sendPlotzyEmail(
 ) {
   try {
     const info = await transporter.sendMail({
-      from: `"Plotzy" <${process.env.GMAIL_USER}>`,
+      from: `"Dhathriva" <${process.env.GMAIL_USER}>`,
       to,
       subject,
       html,
       ...(text ? { text } : {}),
     });
 
-    console.log("PLOTZY EMAIL RESULT:", {
+    console.log("DHATHRIVA EMAIL RESULT:", {
       to,
       messageId: info.messageId,
       accepted: info.accepted,
@@ -39,7 +39,7 @@ export async function sendPlotzyEmail(
 
     return info;
   } catch (error) {
-    console.error("PLOTZY EMAIL ERROR:", error);
+    console.error("DHATHRIVA EMAIL ERROR:", error);
     throw error;
   }
 }

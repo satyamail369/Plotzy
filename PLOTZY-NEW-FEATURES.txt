@@ -1,4 +1,4 @@
-PLOTZY FEATURE UPDATE
+DHATHRIVA FEATURE UPDATE
 =====================
 
 Implemented in this package
@@ -38,4 +38,4 @@ The map uses OpenStreetMap's public embed and Google Maps links; no paid map API
 ADMIN PROPERTY LOCATION PICKER
 - Added /admin/properties/locations for admins to manage map coordinates for existing listings from any seller.
 - Admin can search an address/locality, click the map to choose the precise point, and save latitude/longitude.
-- See PLOTZY-MAP-LOCATION-ADMIN-GUIDE.txt and run supabase/202612300003_admin_property_map_coordinates.sql.
+- See DHATHRIVA-MAP-LOCATION-ADMIN-GUIDE.txt and run supabase/202612300003_admin_property_map_coordinates.sql.

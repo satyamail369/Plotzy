@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
-import { sendPlotzyEmail } from "@/lib/email";
+import { sendDhathrivaEmail } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
 
@@ -187,7 +187,7 @@ console.log("EMAIL RECIPIENT DETAILS:", {
         String(
           user.user_metadata?.full_name ||
           user.email ||
-          "A Plotzy user"
+          "A Dhathriva user"
         )
       );
 
@@ -208,7 +208,7 @@ console.log("EMAIL RECIPIENT DETAILS:", {
 
       const emailHtml = `
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#10243a">
-          <h2>You have a new Plotzy message</h2>
+          <h2>You have a new Dhathriva message</h2>
 
           <p>
             <strong>${senderName}</strong> sent a message about
@@ -222,28 +222,28 @@ console.log("EMAIL RECIPIENT DETAILS:", {
           <p style="margin-top:24px">
             <a href="${conversationUrl}"
               style="background:#047857;color:white;padding:12px 18px;border-radius:6px;text-decoration:none">
-              Open conversation on Plotzy
+              Open conversation on Dhathriva
             </a>
           </p>
 
           <p style="font-size:12px;color:#64748b">
-            Please sign in to Plotzy to reply.
+            Please sign in to Dhathriva to reply.
           </p>
         </div>
       `;
 
-      await sendPlotzyEmail(
+      await sendDhathrivaEmail(
         recipientEmail,
-        "New message on your Plotzy property enquiry",
+        "New message on your Dhathriva property enquiry",
         emailHtml
       );
 
       emailSent = true;
 
-      console.log("Plotzy email notification sent:", recipientEmail);
+      console.log("Dhathriva email notification sent:", recipientEmail);
 
     } catch (emailError) {
-      console.error("Plotzy email notification failed:", emailError);
+      console.error("Dhathriva email notification failed:", emailError);
     }
 
     // 9. Return response

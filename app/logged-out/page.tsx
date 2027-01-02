@@ -9,13 +9,13 @@ export default function LoggedOutPage() {
           <CheckCircle2 size={38} />
         </div>
         <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-emerald-700">
-          Plotzy
+          Dhathriva
         </p>
         <h1 className="mb-3 text-2xl font-bold text-slate-900">
           You have been logged out
         </h1>
         <p className="mb-7 text-slate-600">
-          You have successfully signed out of your Plotzy account.
+          You have successfully signed out of your Dhathriva account.
         </p>
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/" className="btn btn-primary inline-flex items-center justify-center gap-2">

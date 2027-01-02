@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { SellerResponse } from "@/components/seller-response";
 import { VisitBuyerActions } from "@/components/visit-buyer-actions";
+import { DeletePropertyButton } from "@/components/delete-property-button";
 import { EnquiryChat } from "@/components/enquiry-chat";
 
 const money = (n: number) =>
@@ -63,7 +64,7 @@ export default async function Dashboard() {
     supabase
       .from("property_enquiries")
       .select(
-        "id,buyer_id,seller_id,message,status,seller_response,created_at,properties(title)"
+        "id,buyer_id,seller_id,message,status,seller_response,created_at,property_title"
       )
       .or(`buyer_id.eq.${user.id},seller_id.eq.${user.id}`)
       .order("created_at", { ascending: false }),
@@ -71,7 +72,7 @@ export default async function Dashboard() {
     supabase
       .from("site_visits")
       .select(
-        "id,status,preferred_at,proposed_at,seller_note,message,property_id,buyer_id,seller_id,properties(title)"
+        "id,status,preferred_at,proposed_at,seller_note,message,property_id,property_title,buyer_id,seller_id"
       )
       .or(`buyer_id.eq.${user.id},seller_id.eq.${user.id}`)
       .order("preferred_at", { ascending: true }),
@@ -128,7 +129,7 @@ export default async function Dashboard() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-bold uppercase tracking-wide text-emerald-700">
-            Plotzy portal
+            Dhathriva portal
           </p>
           <h1 className="mt-1 text-3xl font-extrabold text-[#10243a]">
             My Dashboard
@@ -182,12 +183,15 @@ export default async function Dashboard() {
                   <span className="capitalize">{property.status}</span>
                 </p>
               </div>
-              <Link
-                href={`/properties/${property.id}/edit`}
-                className="text-sm font-bold text-emerald-700"
-              >
-                Edit
-              </Link>
+              <div className="flex shrink-0 items-center gap-3">
+                <Link
+                  href={`/properties/${property.id}/edit`}
+                  className="text-sm font-bold text-emerald-700"
+                >
+                  Edit
+                </Link>
+                <DeletePropertyButton id={property.id} />
+              </div>
             </div>
           ))}
           {!properties.length && (
@@ -203,7 +207,7 @@ export default async function Dashboard() {
             const buyer = contactDetails(item.buyer_id);
             return (
               <div key={item.id} id={`enquiry-${item.id}`} className="card p-4">
-                <p className="font-bold">{item.properties?.title}</p>
+                <p className="font-bold">{item.property_title || "Property listing removed"}</p>
                 <div className="mt-2 space-y-1 text-sm text-slate-600">
                   <p>
                     <span className="font-semibold text-slate-800">Buyer:</span>{" "}
@@ -247,7 +251,7 @@ export default async function Dashboard() {
         <div className="mt-3 space-y-2">
           {sent.map((item: any) => (
             <div key={item.id} id={`enquiry-${item.id}`} className="card p-4">
-              <p className="font-bold">{item.properties?.title}</p>
+              <p className="font-bold">{item.property_title || "Property listing removed"}</p>
               <p className="mt-1 text-sm">{item.message}</p>
               <span className="mt-2 inline-block text-xs font-bold uppercase text-emerald-700">
                 {item.status}
@@ -278,7 +282,7 @@ export default async function Dashboard() {
               <div key={visit.id} className="card p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p className="font-bold">{visit.properties?.title}</p>
+                    <p className="font-bold">{visit.property_title || "Property listing removed"}</p>
                     <p className="mt-1 text-sm text-slate-600">
                       Requested: {visitDate(visit.preferred_at)}
                     </p>
@@ -344,7 +348,7 @@ export default async function Dashboard() {
             <div key={visit.id} className="card p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <p className="font-bold">{visit.properties?.title}</p>
+                  <p className="font-bold">{visit.property_title || "Property listing removed"}</p>
                   <p className="mt-1 text-sm text-slate-600">
                     Requested visit: {visitDate(visit.preferred_at)}
                   </p>

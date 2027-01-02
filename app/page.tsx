@@ -23,11 +23,11 @@ import { HomePropertyCard } from "@/components/home-property-card";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Estorix | Find Your Perfect Property",
+  title: "Dhathriva | Find Your Perfect Property",
   description:
-    "Buy, sell and rent homes, plots and commercial properties across Andhra Pradesh and Telangana. Explore property listings on Estorix.",
+    "Buy, sell and rent homes, plots and commercial properties across Andhra Pradesh and Telangana. Explore property listings on Dhathriva.",
   openGraph: {
-    title: "Estorix | Find Your Perfect Property",
+    title: "Dhathriva | Find Your Perfect Property",
     description:
       "Discover homes, plots and commercial properties across Andhra Pradesh and Telangana.",
     type: "website",
@@ -46,12 +46,12 @@ async function getFeatured(): Promise<Property[]> {
       .limit(3);
 
     if (error) {
-      console.error("Estorix featured properties:", error.message);
+      console.error("Dhathriva featured properties:", error.message);
       return [];
     }
     return (data ?? []) as Property[];
   } catch (error) {
-    console.error("Unable to load Estorix featured properties:", error);
+    console.error("Unable to load Dhathriva featured properties:", error);
     return [];
   }
 }
@@ -93,9 +93,9 @@ export default async function HomePage() {
   const featured = await getFeatured();
 
   return (
-    <main className="estorix-home overflow-hidden bg-white">
+    <main className="dhathriva-home overflow-hidden bg-white">
       {/* Hero and property search */}
-      <section className="estorix-hero relative isolate">
+      <section className="dhathriva-hero relative isolate">
         <div className="container relative z-10 grid items-center gap-8 py-12 md:min-h-[430px] md:grid-cols-[0.95fr_1.05fr] md:py-16">
           <div className="max-w-xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-4 py-2 text-xs font-bold uppercase tracking-[0.13em] text-blue-800 shadow-sm">
@@ -117,11 +117,11 @@ export default async function HomePage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/properties?listing_type=sale"
-                className="estorix-primary-btn"
+                className="dhathriva-primary-btn"
               >
                 Explore Properties <ArrowRight size={17} />
               </Link>
-              <Link href="/sell" className="estorix-secondary-btn">
+              <Link href="/sell" className="dhathriva-secondary-btn">
                 Sell Your Property
               </Link>
             </div>
@@ -146,7 +146,7 @@ export default async function HomePage() {
             <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-blue-200/60 blur-2xl" />
             <div className="relative overflow-hidden rounded-[1.8rem] border border-white shadow-2xl shadow-blue-950/20">
               <Image
-                src="/images/estorix-hero.jpg"
+                src="/images/dhathriva-hero.jpg"
                 alt="Modern luxury home with a welcoming family"
                 width={886}
                 height={384}
@@ -200,13 +200,13 @@ export default async function HomePage() {
           <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-emerald-800">
-                <BadgeCheck size={15} /> 100% free on Plotzy
+                <BadgeCheck size={15} /> 100% free on Dhathriva
               </span>
               <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#102b50] sm:text-3xl">
                 Find properties. Connect directly. Pay nothing.
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600 md:text-base">
-                Plotzy makes property discovery simple and accessible. Post your property or contact owners about a listing without paying platform fees. No posting charges. No contact charges. Just a simpler way to buy, sell or rent.
+                Dhathriva makes property discovery simple and accessible. Post your property or contact owners about a listing without paying platform fees. No posting charges. No contact charges. Just a simpler way to buy, sell or rent.
               </p>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#17385f]">
                 <span className="inline-flex items-center gap-2"><CheckCircle2 size={17} className="text-emerald-600" /> Free property posting</span>
@@ -215,8 +215,8 @@ export default async function HomePage() {
               </div>
             </div>
             <div className="flex flex-wrap gap-3 md:flex-col">
-              <Link href="/sell" className="estorix-primary-btn">Post for free <ArrowRight size={16} /></Link>
-              <Link href="/properties" className="estorix-secondary-btn">Find a property</Link>
+              <Link href="/sell" className="dhathriva-primary-btn">Post for free <ArrowRight size={16} /></Link>
+              <Link href="/properties" className="dhathriva-secondary-btn">Find a property</Link>
             </div>
           </div>
         </div>
@@ -226,23 +226,23 @@ export default async function HomePage() {
       <section className="container py-14 md:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="estorix-eyebrow">Explore property</p>
-            <h2 className="estorix-section-title">
+            <p className="dhathriva-eyebrow">Explore property</p>
+            <h2 className="dhathriva-section-title">
               What are you looking for?
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
               Explore property choices for living, business and investment.
             </p>
           </div>
-          <Link href="/properties" className="estorix-text-link">
+          <Link href="/properties" className="dhathriva-text-link">
             Browse all properties <ArrowRight size={16} />
           </Link>
         </div>
 
         <div className="mt-7 grid gap-4 md:grid-cols-3">
           {categories.map(({ title, description, href, icon: Icon, accent }) => (
-            <Link key={title} href={href} className="estorix-category-card group">
-              <span className={`estorix-category-icon bg-gradient-to-br ${accent}`}>
+            <Link key={title} href={href} className="dhathriva-category-card group">
+              <span className={`dhathriva-category-icon bg-gradient-to-br ${accent}`}>
                 <Icon size={28} />
               </span>
               <span className="block">
@@ -266,13 +266,13 @@ export default async function HomePage() {
         <div className="container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="estorix-eyebrow">Discover local markets</p>
-              <h2 className="estorix-section-title">Popular locations</h2>
+              <p className="dhathriva-eyebrow">Discover local markets</p>
+              <h2 className="dhathriva-section-title">Popular locations</h2>
               <p className="mt-2 text-sm text-slate-500">
                 Explore property listings across Andhra Pradesh and Telangana.
               </p>
             </div>
-            <Link href="/properties" className="estorix-text-link">
+            <Link href="/properties" className="dhathriva-text-link">
               View all cities <ArrowRight size={16} />
             </Link>
           </div>
@@ -303,13 +303,13 @@ export default async function HomePage() {
       <section className="container py-14 md:py-16">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="estorix-eyebrow">Fresh opportunities</p>
-            <h2 className="estorix-section-title">Recently listed properties</h2>
+            <p className="dhathriva-eyebrow">Fresh opportunities</p>
+            <h2 className="dhathriva-section-title">Recently listed properties</h2>
             <p className="mt-2 text-sm text-slate-500">
-              The latest active listings published on Estorix.
+              The latest active listings published on Dhathriva.
             </p>
           </div>
-          <Link href="/properties" className="estorix-text-link">
+          <Link href="/properties" className="dhathriva-text-link">
             View all properties <ArrowRight size={16} />
           </Link>
         </div>
@@ -329,7 +329,7 @@ export default async function HomePage() {
             <p className="mt-2 text-sm text-slate-500">
               Active and approved listings will appear here automatically.
             </p>
-            <Link href="/sell" className="estorix-primary-btn mt-5">
+            <Link href="/sell" className="dhathriva-primary-btn mt-5">
               List your property <ArrowRight size={16} />
             </Link>
           </div>
@@ -341,7 +341,7 @@ export default async function HomePage() {
         <div className="container">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-300">
-              Why choose Estorix?
+              Why choose Dhathriva?
             </p>
             <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">
               A smarter way to find and list property.
@@ -353,17 +353,17 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-9 grid gap-7 sm:grid-cols-3">
-            <div className="estorix-trust-item">
+            <div className="dhathriva-trust-item">
               <ShieldCheck size={34} />
               <h3>Review process</h3>
               <p>Listings can be reviewed before they are published.</p>
             </div>
-            <div className="estorix-trust-item">
+            <div className="dhathriva-trust-item">
               <Users size={34} />
               <h3>Direct enquiries</h3>
               <p>Connect with property owners and listing contacts.</p>
             </div>
-            <div className="estorix-trust-item">
+            <div className="dhathriva-trust-item">
               <Building2 size={34} />
               <h3>More property choices</h3>
               <p>Explore residential, commercial and land listings.</p>
@@ -377,7 +377,7 @@ export default async function HomePage() {
         <div className="flex flex-col justify-between gap-6 rounded-3xl bg-gradient-to-r from-blue-700 to-[#092b59] p-8 text-white shadow-xl md:flex-row md:items-center md:p-11">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-200">
-              List with Estorix
+              List with Dhathriva
             </p>
             <h2 className="mt-3 text-3xl font-extrabold">
               Have a property to sell or rent?

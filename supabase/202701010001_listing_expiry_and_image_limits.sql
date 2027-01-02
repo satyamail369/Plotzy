@@ -1,4 +1,4 @@
--- Plotzy: listings expire 20 days after posting; records/images are retained.
+-- Dhathriva: listings expire 20 days after posting; records/images are retained.
 -- Run this migration in Supabase SQL Editor before deploying the application.
 
 ALTER TABLE public.properties

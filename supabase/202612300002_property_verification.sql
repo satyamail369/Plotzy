@@ -1,4 +1,4 @@
--- Plotzy property verification workflow. Run after the existing schema and phase 2 migrations.
+-- Dhathriva property verification workflow. Run after the existing schema and phase 2 migrations.
 alter table public.properties
   add column if not exists verified_by uuid references public.profiles(id),
   add column if not exists verified_at timestamptz,

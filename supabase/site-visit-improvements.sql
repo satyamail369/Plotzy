@@ -1,4 +1,4 @@
--- Plotzy Site Visit improvements
+-- Dhathriva Site Visit improvements
 -- Run in Supabase SQL Editor after the existing schema.sql and phase3-migration.sql.
 
 -- Confirm that no buyer already has multiple active requests for the same property.

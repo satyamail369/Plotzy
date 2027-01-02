@@ -1,4 +1,4 @@
--- Plotzy: save the mandatory contact number submitted during account registration.
+-- Dhathriva: save the mandatory contact number submitted during account registration.
 -- Run this in Supabase SQL Editor before testing new registrations.
 
 alter table public.profiles
