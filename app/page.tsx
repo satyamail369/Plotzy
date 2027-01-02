@@ -146,7 +146,7 @@ export default async function HomePage() {
             <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-blue-200/60 blur-2xl" />
             <div className="relative overflow-hidden rounded-[1.8rem] border border-white shadow-2xl shadow-blue-950/20">
               <Image
-                src="/images/estorix-hero.jpg"
+                src="/images/dhathriva-hero.jpg"
                 alt="Modern luxury home with a welcoming family"
                 width={886}
                 height={384}
